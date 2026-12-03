@@ -1,0 +1,64 @@
+/* VOICE: gritty, physical, a machine room rather than an app
+   IDEA: the page is a concrete wall in an old plant, the synth is the pipework bolted to it
+   PICTURE: full-width wall of rusted pipes, valve wheels, caged bulbs, brass tags
+   COLOUR and TYPE: concrete grey, iron, rust, oxide-red paint, amber light; stencil + condensed grotesk + spray tag
+   LAYOUT: header strip, the wall as hero, form plates, gauges and controls deck, playable keys */
+:root{color-scheme:light dark;--bg:light-dark(#d6d0c2,#1a1917);--ink:light-dark(#201d1a,#ebe5d8);--muted:light-dark(#5a544b,#a69f92);--panel:light-dark(#c6bfaf,#262421);--edge:light-dark(#a79f8e,#3b3833);--wall:light-dark(#cbc4b4,#5a554d);--oxide:#8f2a20;--amber:#ffb347;--rust:#a65a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Barlow Condensed',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+h1,h2{font-family:'Stardos Stencil','Barlow Condensed',sans-serif;font-weight:700;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,6vw,58px);letter-spacing:.04em}h2{font-size:26px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,[role=button]:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding-bottom:16px}
+.sub{margin:6px 0 0;color:var(--muted);max-width:52ch}
+.status{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.status p{margin:0;color:var(--muted)}.status b{color:var(--ink)}
+.power{background:var(--oxide);color:#f3e7d6;border:0;border-radius:999px;padding:10px 26px;font-size:20px;font-weight:600;box-shadow:inset 0 -4px 0 #5e1b15,0 2px 0 #0004}
+.power.on{background:#3a3330;box-shadow:inset 0 -4px 0 #1d1917}
+.err{color:#c0392b!important}
+
+.wall{background:var(--wall);line-height:0;border-block:1px solid var(--edge)}
+.wall svg{width:100%;height:auto;display:block}
+.concrete{fill:var(--wall)}.seam{stroke:#0000001c;stroke-width:2}.tie{fill:#0000002e}
+.tag{font:44px 'Permanent Marker',cursive;fill:#c8323c;opacity:.85}
+.tag.small{font-size:30px;fill:#e8e2d4;opacity:.7}
+.paint{font:700 15px 'Stardos Stencil',sans-serif;fill:#e8e0cc;opacity:.55;letter-spacing:.08em}
+.brass{font:600 14px 'Barlow Condensed',sans-serif;fill:#2f2410;text-anchor:middle}
+.code{font:600 10.5px 'Barlow Condensed',sans-serif;fill:#4a3a1c;text-anchor:middle;letter-spacing:.04em}.code.shut{fill:#8f2a20}
+.station{cursor:pointer;outline:none}.station:focus-visible .wheel circle:first-child{stroke:var(--amber)}
+.wheel{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.puff circle{fill:#f2efe8;opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 2.4s ease-out forwards}
+@keyframes puff{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(3.2) translateY(-30px)}}
+
+.form ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.form li{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:8px 12px 12px;overflow:hidden}
+.form li b{display:block;font-family:'Stardos Stencil',sans-serif;font-size:19px}.form li span{color:var(--muted);font-size:15px}
+.form li.now{background:#3a3330;color:#f1e8d8;border-color:#3a3330}.form li.now span{color:#d6c7ad}
+.form li.next{outline:2px dashed var(--oxide);outline-offset:-4px}
+.form li i{position:absolute;left:0;bottom:0;height:4px;background:var(--amber);transition:width .3s}
+.hint{color:var(--muted);margin:10px 0 0;max-width:75ch}
+
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding-top:4px}
+.ctl{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ctl label{font-weight:600;font-size:18px}.ctl small{color:var(--muted);font-size:15px;line-height:1.35}
+.gauge{margin:0 auto 4px;width:150px;text-align:center}.gauge svg{width:150px;height:150px;display:block}
+.gauge figcaption{display:flex;flex-direction:column}.gauge b{font-size:22px}.gauge span{color:var(--muted);font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#1d1a17;box-shadow:inset 0 2px 3px #000a}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#1d1a17}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4513f,#8f2a20 60%,#4a120d);border:2px solid #2a1410}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#8f2a20;border:2px solid #2a1410}
+.actions{justify-content:center}
+.estop{background:#c22a1e;color:#fff;font-weight:700;font-size:20px;border-radius:999px;border:6px solid #e2b737;outline:2px solid #1d1a17;padding:8px 20px}
+.plate{background:linear-gradient(#a8a299,#7c766d);color:#1e1b18;border:1px solid #4d4842;border-radius:4px;font-weight:600;font-size:17px;margin-top:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.keys .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.key{width:64px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#e8e0cd,#c6bca6);color:#221e19;border:1px solid #6d665c;border-radius:6px;box-shadow:inset 0 -5px 0 #a69c86;touch-action:manipulation}
+.key:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #a69c86}
+.key b{font-size:22px}.key span{font-size:13px;color:#5b5348}
+.key.pad{background:linear-gradient(#4a443e,#2e2a26);color:#efe6d4;box-shadow:inset 0 -5px 0 #1b1815}.key.pad span{color:#bdb19b}
+@media (max-width:600px){.key{width:calc(25% - 6px)}}
