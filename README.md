@@ -230,8 +230,7 @@ Every push to `main` builds `slag9-synth` and publishes it to **GitHub Pages** a
 
 ## Credits
 
-- Concept, design direction and robot voice: **mReznikk**. Built with React, Tone.js and Vite.
+- Concept, design direction, music, structure, music composition and robot voice samples: **mReznikk**. Built with React, Tone.js and Vite.
 - Presentation: 10 slides, <https://claude.ai/artifact/Enyam7GmqxWe2V86GoUmUp> (export it as PDF or PowerPoint from Share › Export).
 - Fonts: **Enfonix** by Limitype (demo version; the commercial licence is needed for public or commercial use), **Michroma** and **IBM Plex Mono** (Google Fonts, OFL).
 - Vector parts: **HAILFOUNDERS Sci-Fi Vector Assets**. Shapes and scanned textures from the author's design kit.
-- References: KMFDM, Nine Inch Noize, Miss Construction, Phosgore.
