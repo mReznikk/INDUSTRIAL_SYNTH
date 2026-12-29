@@ -1,0 +1,18 @@
+{
+  "n_activate": "Night shift. Activate.",
+  "n_conveyor": "Conveyor online.",
+  "n_work": "Work.",
+  "n_obey": "Obey.",
+  "n_repeat": "Repeat.",
+  "n_power": "Power failure.",
+  "n_three": "Three.",
+  "n_two": "Two.",
+  "n_one": "One.",
+  "n_full": "Full load.",
+  "n_machine": "Obey the machine.",
+  "n_line2": "Line two. Acid.",
+  "n_feed": "Feed the machine.",
+  "n_norest": "No rest.",
+  "n_off": "Generators off.",
+  "n_home": "Shift complete. Go home."
+}

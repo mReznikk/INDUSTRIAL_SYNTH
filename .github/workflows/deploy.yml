@@ -1,4 +1,4 @@
-name: Deploy synth to GitHub Pages
+name: Deploy SL/\G-9 to GitHub Pages
 
 on:
   push:
@@ -21,14 +21,14 @@ jobs:
         with:
           node-version: '22'
       - name: Build synth
-        working-directory: manifold-synth
+        working-directory: slag9-synth
         run: |
           npm ci
           npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: manifold-synth/dist
+          path: slag9-synth/dist
       - name: Publish to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v5
