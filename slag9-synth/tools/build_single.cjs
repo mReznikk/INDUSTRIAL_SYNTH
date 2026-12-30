@@ -1,5 +1,6 @@
 // Builds one playable HTML file from src/ (React + Tone from CDN, JSX precompiled).
 const fs = require('fs');
+const favicon = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(fs.readFileSync(__dirname + '/../public/favicon.svg', 'utf8').trim())}"><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,${fs.readFileSync(__dirname + '/../public/favicon-32.png').toString('base64')}">`;
 const ts = require('typescript');
 const FILES = ['engine/voice-data.js', 'engine/core.js', 'engine/industrial.js', 'engine/techno.js', 'ui/assets.js', 'ui/Collage.jsx', 'ui/Ink.jsx',
   'scenes/Gate.jsx', 'scenes/Hall.jsx', 'scenes/Switchboard.jsx', 'scenes/Control.jsx', 'scenes/EndCard.jsx', 'App.jsx'];
@@ -14,7 +15,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SL/\\G-9 · industrial synth</title>
+${favicon}<title>SL/\\G-9 · industrial synth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="${FONTS}" rel="stylesheet">
 <style>
